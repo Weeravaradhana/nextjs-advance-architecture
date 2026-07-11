@@ -1,5 +1,5 @@
 import {NextRequest, NextResponse} from "next/server";
-import {NextURL} from "next/dist/server/web/next-url";
+
 
 const protectedRoutes = ["/dashboards","/products","/orders"];
 
@@ -11,7 +11,7 @@ export function middleware(request: NextRequest){
    const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
 
    if (isProtectedRoute && !token){
-       const loginUrl = new NextURL("/login", request.url);
+       const loginUrl = new URL("/login", request.url);
        loginUrl.searchParams.set("next", pathname);
        return NextResponse.redirect(loginUrl);
    }
